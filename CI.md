@@ -1,6 +1,8 @@
-- [개요](#--)
 - [CI](#ci)
-  * [0. 사전 작업](#0------)
+  * [개요](#--)
+  * [0. 사전작업](#0-------)
+    + [Jenkins 설정](#jenkins---)
+    + [Environment](#environment)
   * [1. Git clone](#1-git-clone)
   * [2. Build JAR by Gradle](#2-build-jar-by-gradle)
   * [3. Build Image](#3-build-image)
@@ -9,13 +11,16 @@
     + [5.1 deployment.yaml](#51-deploymentyaml)
     + [5.2 service.yaml](#52-serviceyaml)
     + [5.3 ingress.yaml](#53-ingressyaml)
-- [종합코드](#----)
+  * [종합코드](#----)
 - [CD](#cd)
+  * [개요](#---1)
+  * [1. 설정](#1---)
+  * [2. 결과](#2---)
 
-# 개요
+
+
+## 개요
 Jenkins의 Pipeline을 활용하여 CI 작업진행
-
-# CI
 ## 0. 사전작업
 ### Jenkins 설정
 **Github Repository 연결**
@@ -238,7 +243,7 @@ spec:
 ```
 
 
-# 종합코드
+## 종합코드
 ```shell
 pipeline {
     agent any
@@ -523,9 +528,24 @@ EOF"""
 }
 ```
 
-# CD
+
 ## 개요
 Argo를 이용하여 CD 작업 진행
-## 설정
+## 1. 설정
+<img width="1211" alt="image" src="https://user-images.githubusercontent.com/46098949/166139159-a4f39ba5-72d8-4fd9-b518-f1b420cad981.png">
 
-<img width="1331" alt="image" src="https://user-images.githubusercontent.com/46098949/166137609-83a8a5ab-ec4f-4397-a702-4d01b58014bb.png">
+## 2. 결과
+<img width="1331" alt="image" src="https://user-images.githubusercontent.com/46098949/166139008-87b27c56-94ed-4b7f-bebe-ba1729fdac35.png">
+
+- 실제 bastion host내 svc, pods, deployment
+```zsh
+[ec2-user@ip-10-0-1-214 ~]$ kubectl get pods | grep review
+k5smovie-review-deploy-579f588469-7xq2x               1/1     Running   0          43m
+k5smovie-review-deploy-579f588469-xlzlb               1/1     Running   0          41m
+[ec2-user@ip-10-0-1-214 ~]$ kubectl get all | grep review
+pod/k5smovie-review-deploy-579f588469-7xq2x               1/1     Running   0          44m
+pod/k5smovie-review-deploy-579f588469-xlzlb               1/1     Running   0          42m
+service/k5smovie-review-svc               NodePort    172.20.156.151   <none>        80:31680/TCP,443:31619/TCP   49m
+deployment.apps/k5smovie-review-deploy               2/2     2            2           49m
+replicaset.apps/k5smovie-review-deploy-579f588469               2         2         2       49m
+```
