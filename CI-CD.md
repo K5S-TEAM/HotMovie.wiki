@@ -1,6 +1,6 @@
 - [개요](#--)
 - [CI](#ci)
-  * [0. Environment](#0------)
+  * [0. 사전 작업](#0------)
   * [1. Git clone](#1-git-clone)
   * [2. Build JAR by Gradle](#2-build-jar-by-gradle)
   * [3. Build Image](#3-build-image)
@@ -13,11 +13,23 @@
 - [CD](#cd)
 
 # 개요
-
+Jenkins의 Pipeline을 활용하여 CI 작업진행
 
 # CI
-- Jenkins
-## 0. Environment
+## 0. 사전작업
+### Jenkins 설정
+**Github Repository 연결**
+<img width="1097" alt="image" src="https://user-images.githubusercontent.com/46098949/166137370-8ee4a4f3-1191-4790-9f52-e4b16bd4edce.png">
+
+**GIT_TOCKEN**
+- 값은 Git의 `Personal Access Token`이다
+<img width="554" alt="image" src="https://user-images.githubusercontent.com/46098949/166137267-df8b4631-1780-42e3-96a3-68cdc8f5c89e.png">
+
+**Hook:프로젝트 작업내역을 Push할때마다 CI실행**  
+<img width="339" alt="image" src="https://user-images.githubusercontent.com/46098949/166137410-345f8e1f-46e5-4959-953f-ab7bcfc0bd0c.png">
+
+
+### Environment
 ```shell
 environment {
         GIT_ID = "chanyoung-dev"
@@ -95,6 +107,7 @@ docker.withRegistry("https://$ECR_BASE_URL", "ecr:$AWS_REGION:$AWS_CREDENTIALS_I
 
 ## 5. build manifest
 Kubernetes manifest파일을 [github 저장소](https://github.com/K5S-TEAM/argo-cd/tree/review)에 추가
+
 ```bash
 git url: "https://$GIT_URL_ARGO",
                             branch: "review"
@@ -207,7 +220,7 @@ spec:
             service:
               name: k5smovie-review-svc
               port:
-                number: 80  # (이부분도 고정)
+                number: 80
         - path: /movies/*/reviews
           pathType: ImplementationSpecific
           backend:
@@ -477,7 +490,7 @@ spec:
             service:
               name: k5smovie-review-svc
               port:
-                number: 80  # (이부분도 고정)
+                number: 80  #
 EOF"""
                         sh """
                         git add deployment.yaml
@@ -511,3 +524,8 @@ EOF"""
 ```
 
 # CD
+## 개요
+Argo를 이용하여 CD 작업 진행
+## 설정
+
+<img width="1331" alt="image" src="https://user-images.githubusercontent.com/46098949/166137609-83a8a5ab-ec4f-4397-a702-4d01b58014bb.png">
