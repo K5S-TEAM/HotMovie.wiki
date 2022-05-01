@@ -42,7 +42,14 @@ git url: "https://$GIT_URL_JENKINS",
 ```
 
 ## 2. Build JAR by Gradle
-프로젝트 코드를 실행할수 있도록 Java 실행파일인 JAR로 Build한다
+프로젝트 코드를 실행할수 있도록 Java 실행파일인 `JAR`로 Build한다
+
+> 선행작업
+Jar 빌드할때는 Spring 설정파일인 `application.yml`를 참고하여 빌드한다  
+`application.yml`안에는 DB 비밀번호나 여러가지 보안데이터가 적혀있기때문에  Github에서 관리하지않고 따로 관리해야한다  
+관리 위치는 jenkins서버내에서 특정루트(`/home/ec2-user/k5s/review/application.yml`)로 정한다
+
+
 ```shell
 sh "sudo cp /home/ec2-user/k5s/review/application.yml /var/lib/jenkins/workspace/k5s-review/src/main/resources/"
                         sh "chmod +x gradlew"
@@ -50,6 +57,11 @@ sh "sudo cp /home/ec2-user/k5s/review/application.yml /var/lib/jenkins/workspace
                         sh "ls -al ./build"
                         env.gradleBuildResult=true
 ```
+
+
+
+
+
 
 ## 3. Build Image
 도커를 이용하여 JAR파일을 이미지화한다
@@ -75,7 +87,11 @@ EOF
 docker.withRegistry("https://$ECR_BASE_URL", "ecr:$AWS_REGION:$AWS_CREDENTIALS_ID") {
                             k5s_image.push("v${currentBuild.number}")
                             k5s_image.push("latest")
+                    }
 ```
+<p align="center">
+<img width="1025" alt="image" src="https://user-images.githubusercontent.com/46098949/166135409-de51d709-acfb-4c29-8577-6cd87fa336d0.png">
+</p>
 
 ## 5. build manifest
 Kubernetes manifest파일을 [github 저장소](https://github.com/K5S-TEAM/argo-cd/tree/review)에 추가
@@ -106,6 +122,9 @@ EOF"""
                         env.buildManifestResult=true
                     }
 ```
+<p align="center">
+<img align="center" width="536" alt="image" src="https://user-images.githubusercontent.com/46098949/166135520-446e1994-efbd-4091-9704-bdbba6e29a1d.png">
+</p>
 
 ### 5.1 deployment.yaml
 ```yaml
@@ -164,7 +183,7 @@ spec:
 ```
 
 ### 5.3 ingress.yaml
-```
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
