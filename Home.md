@@ -1,1 +1,1 @@
-Welcome to the HotMovie wiki!
+Sidebar 확인
