@@ -6,7 +6,7 @@
 
 ## 구현 작업
 - ### [리뷰 관련 기능 및 API 통신 구현](https://github.com/K5S-TEAM/HotMovie/wiki/2.1-API)
-  > Spring MVC, JPA
+  > Spring MVC, JPA, HTML/Javascript/CSS
   - 리뷰조회:
     - 마이페이지 내 리뷰 조회(`/reviews/short-my`)
     - 회원의 리뷰 조회(`/reviews/my`)
